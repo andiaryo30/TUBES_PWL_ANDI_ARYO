@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #166534;
+    --color-primary-light: #15803d;
+    --color-primary-dark: #14532d;
+    --color-primary-glow: rgba(22, 101, 52, 0.12);
+}
+
+/* Global body styling */
+body {
+    @apply bg-slate-50 text-slate-900 antialiased min-h-screen font-sans;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(22, 101, 52, 0.03) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(15, 118, 110, 0.03) 0px, transparent 50%);
+}
+
+/* Panel Component */
+.panel {
+    @apply bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm shadow-slate-100 transition-all duration-300;
+}
+
+/* Buttons */
+.btn {
+    @apply border border-slate-200 rounded-xl px-4 py-2.5 bg-white text-slate-700 cursor-pointer inline-flex items-center justify-center gap-2 font-semibold text-sm transition-all duration-200 shadow-sm hover:bg-slate-50 active:translate-y-[1px];
+}
+
+.btn.primary {
+    @apply bg-primary border-primary text-white hover:bg-primary-light hover:border-primary-light shadow-md shadow-emerald-900/10 hover:shadow-lg hover:shadow-emerald-900/15;
+}
+
+.btn.danger {
+    @apply bg-red-600 border-red-600 text-white hover:bg-red-500 hover:border-red-500 shadow-md shadow-red-900/10 hover:shadow-lg hover:shadow-red-900/15;
+}
+
+.btn.muted {
+    @apply bg-slate-100 border-transparent text-slate-700 hover:bg-slate-200 shadow-none;
+}
+
+/* Topbar */
+.topbar {
+    @apply flex justify-between items-center gap-4 mb-6;
+}
+
+.topbar h1 {
+    @apply font-extrabold text-2xl tracking-tight text-slate-800 m-0;
+}
+
+.topbar .sub {
+    @apply text-slate-400 text-xs mt-1 font-semibold uppercase tracking-wider;
+}
+
+/* Form layouts */
+.form-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-5;
+}
+
+.full {
+    @apply md:col-span-2;
+}
+
+/* Form inputs styling */
+input, select, textarea {
+    @apply w-full border border-slate-200 rounded-xl px-3.5 py-2.5 font-medium text-sm bg-white text-slate-800 outline-none transition-all duration-200 focus:border-primary focus:ring-4 focus:ring-primary-glow placeholder:text-slate-400;
+}
+
+label {
+    @apply block font-bold text-xs uppercase tracking-wider text-slate-400 mb-2;
+}
+
+/* Tables styling */
+table {
+    @apply w-full border-collapse text-left;
+}
+
+th, td {
+    @apply p-4 border-b border-slate-100 align-top;
+}
+
+th {
+    @apply text-xs font-bold text-slate-400 uppercase tracking-wider bg-slate-50/50;
+}
+
+tr {
+    @apply transition-colors duration-150;
+}
+
+tbody tr:hover {
+    @apply bg-slate-50/70;
+}
+
+/* Alert notifications */
+.alert {
+    @apply p-4 rounded-xl mb-4 font-semibold text-sm border flex items-center gap-3;
+}
+
+.alert.success {
+    @apply bg-emerald-50 border-emerald-100 text-emerald-800;
+}
+
+.alert.error {
+    @apply bg-red-50 border-red-100 text-red-800;
+}
+
+.error-text {
+    @apply text-red-600 text-xs font-semibold mt-1.5 flex items-center gap-1.5;
+}
+
+/* Badge component */
+.badge {
+    @apply inline-block px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-100/50;
+}
+
+/* Pagination container */
+.pagination {
+    @apply mt-6 flex justify-between items-center;
+}
+
+/* Stats */
+.stats {
+    @apply grid grid-cols-2 md:grid-cols-5 gap-4;
+}
+
+.stat {
+    @apply flex flex-col justify-center items-start relative overflow-hidden pl-5;
+}
+
+.stat::before {
+    content: '';
+    @apply absolute top-0 left-0 w-1 h-full bg-primary;
+}
+
+.stat:nth-child(2)::before {
+    @apply bg-teal-600;
+}
+
+.stat:nth-child(3)::before {
+    @apply bg-amber-500;
+}
+
+.stat:nth-child(4)::before {
+    @apply bg-blue-500;
+}
+
+.stat:nth-child(5)::before {
+    @apply bg-purple-500;
+}
+
+.stat strong {
+    @apply block text-3xl font-extrabold text-slate-800 tracking-tight mb-1;
+}
+
+.stat span {
+    @apply text-xs font-semibold text-slate-400 uppercase tracking-wider;
+}
+
+/* Sidebar Nav Active Link State */
+.nav a.active {
+    @apply bg-white/10 text-white border-l-4 border-emerald-500 pl-3;
+}
